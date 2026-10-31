@@ -1,0 +1,2 @@
+mongo db atlas
+pass:3sWkvccyFVPzv5UH
