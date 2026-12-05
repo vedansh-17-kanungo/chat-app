@@ -1,0 +1,26 @@
+import { BiLogOut } from 'react-icons/bi'
+
+const LogoutButton = () => {
+  return (
+    <div className='mt-3 pt-3 border-t border-slate-700 flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white'>
+      <BiLogOut className='w-5 h-5' />
+      <span className='text-sm'>Logout</span>
+    </div>
+  );
+};
+
+export default LogoutButton;
+
+
+// import { BiLogOut } from 'react-icons/bi'
+
+// const LogoutButton = () => {
+//   return (
+//     <div className='mt-3 pt-3 border-t border-slate-700 flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white'>
+//       <BiLogOut className='w-5 h-5' />
+//       <span className='text-sm'>Logout</span>
+//     </div>
+//   );
+// };
+
+// export default LogoutButton;
