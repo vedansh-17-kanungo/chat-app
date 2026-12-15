@@ -6,8 +6,8 @@ import authroutes from "./routes/auth.routes.js";
 import messageRoutes from "./routes/message.route.js";
 import userRoutes from "./routes/user.routes.js";
 import connecttomongodb from "../db/connecttomongodb.js";
+import {app,server}from './soket/socket.js';
 
-const app=express();
 const port =process.env.PORT || 5000;
 
  dotenv.config();
@@ -23,7 +23,7 @@ app.use(cokkieParser());  /* to parse the incoming request cookies from (req.coo
     res.send("hola amigo");
  });
 
- app.listen(port,() =>  {
+  server.listen(port,() =>  {
    connecttomongodb();
    console.log(`Server is running on port ${port}`)
  });

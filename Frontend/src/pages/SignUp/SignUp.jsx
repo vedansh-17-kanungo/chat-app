@@ -1,6 +1,28 @@
+import { Link } from "react-router-dom";
+import { useState } from "react";
 import GenderCheckbox from "./GenderCheckbox";
+import useSignup from "../../hooks/useSignup";
 
 const SignUp = () => {
+  const [inputs, setInputs] = useState({
+    fullName: "",
+    username: "",
+    password: "",
+    confirmPassword: "",
+    gender: "",
+  });
+
+  const { loading, signup } = useSignup();
+
+  const handleGenderChange = (gender) => {
+    setInputs({ ...inputs, gender });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    await signup(inputs);
+  };
+
   return (
     <div className="flex flex-col items-center justify-center min-w-96 mx-auto">
       <div className="w-full p-6 rounded-lg shadow-md bg-slate-900/50 backdrop-blur-xl border border-white/10">
@@ -9,15 +31,17 @@ const SignUp = () => {
           <span className="text-green-500"> ChatApp</span>
         </h1>
 
-        <form>
+        <form onSubmit={handleSubmit}>
           <div>
             <label className="label p-2">
               <span className="text-base label-text text-white">Full Name :</span>
             </label>
             <input
-              type="text" 
+              type="text"
               placeholder="Enter Full Name"
-              className="w-full input input-bordered h-10 hover:bg-gray-300"
+              className="w-full input input-bordered h-10"
+              value={inputs.fullName}
+              onChange={(e) => setInputs({ ...inputs, fullName: e.target.value })}
             />
           </div>
 
@@ -25,10 +49,12 @@ const SignUp = () => {
             <label className="label p-2">
               <span className="text-base label-text text-white">Username :</span>
             </label>
-            <input 
+            <input
               type="text"
               placeholder="Enter Username"
-              className="w-full input input-bordered h-10 hover:bg-gray-300"
+              className="w-full input input-bordered h-10"
+              value={inputs.username}
+              onChange={(e) => setInputs({ ...inputs, username: e.target.value })}
             />
           </div>
 
@@ -36,33 +62,45 @@ const SignUp = () => {
             <label className="label p-2">
               <span className="text-base label-text text-white">Password :</span>
             </label>
-            <input 
+            <input
               type="password"
               placeholder="Enter Password"
-              className="w-full input input-bordered h-10 hover:bg-gray-300"
+              className="w-full input input-bordered h-10"
+              value={inputs.password}
+              onChange={(e) => setInputs({ ...inputs, password: e.target.value })}
             />
           </div>
 
           <div>
             <label className="label p-2">
-              <span className="text-base label-text text-white ">Confirm Password :</span>
+              <span className="text-base label-text text-white">Confirm Password :</span>
             </label>
             <input
               type="password"
               placeholder="Confirm Password"
-              className="w-full input input-bordered h-10 hover:bg-gray-300"
+              className="w-full input input-bordered h-10"
+              value={inputs.confirmPassword}
+              onChange={(e) => setInputs({ ...inputs, confirmPassword: e.target.value })}
             />
           </div>
 
           <label className="label p-2">
             <span className="text-base label-text text-white">Gender :</span>
           </label>
-          <GenderCheckbox />
-            <a href="#" className="text-blue-300 hover:text-red-100 hover:underline">
-              Already have an account? Login
-            </a>
+
+          <GenderCheckbox
+            onCheckboxChange={handleGenderChange}
+            selectedGender={inputs.gender}
+          />
+
+          <Link to="/login" className="text-blue-300 hover:text-red-100 hover:underline">
+            Already have an account? Login
+          </Link>
+
           <div>
-            <button className="btn btn-block btn-sm mt-2">Sign Up</button>
+            <button className="btn btn-block btn-sm mt-2" disabled={loading}>
+              {loading ? <span className="loading loading-spinner"></span> : "Sign Up"}
+            </button>
           </div>
         </form>
       </div>
@@ -71,79 +109,3 @@ const SignUp = () => {
 };
 
 export default SignUp;
-
-
-
-// import GenderCheckbox from "./GenderCheckbox";
-
-// const SignUp = () => {
-//   return (
-//     <div className="flex flex-col items-center justify-center min-w-96 mx-auto">
-//       <div className="w-full p-6 rounded-lg shadow-md bg-slate-900/50 backdrop-blur-xl border border-white/10">
-//         <h1 className="text-3xl font-semibold text-center text-gray-300">
-//           Signup
-//           <span className="text-green-500"> ChatApp</span>
-//         </h1>
-
-//         <form>
-//           <div>
-//             <label className="label p-2">
-//               <span className="text-base label-text text-white">Full Name :</span>
-//             </label>
-//             <input
-//               type="text" 
-//               placeholder="Enter Full Name"
-//               className="w-full input input-bordered h-10 hover:bg-gray-300"
-//             />
-//           </div>
-
-//           <div>
-//             <label className="label p-2">
-//               <span className="text-base label-text text-white">Username :</span>
-//             </label>
-//             <input 
-//               type="text"
-//               placeholder="Enter Username"
-//               className="w-full input input-bordered h-10 hover:bg-gray-300"
-//             />
-//           </div>
-
-//           <div>
-//             <label className="label p-2">
-//               <span className="text-base label-text text-white">Password :</span>
-//             </label>
-//             <input 
-//               type="password"
-//               placeholder="Enter Password"
-//               className="w-full input input-bordered h-10 hover:bg-gray-300"
-//             />
-//           </div>
-
-//           <div>
-//             <label className="label p-2">
-//               <span className="text-base label-text text-white ">Confirm Password :</span>
-//             </label>
-//             <input
-//               type="password"
-//               placeholder="Confirm Password"
-//               className="w-full input input-bordered h-10 hover:bg-gray-300"
-//             />
-//           </div>
-
-//           <label className="label p-2">
-//             <span className="text-base label-text text-white">Gender :</span>
-//           </label>
-//           <GenderCheckbox />
-//             <a href="#" className="text-blue-300 hover:text-red-100 hover:underline">
-//               Already have an account? Login
-//             </a>
-//           <div>
-//             <button className="btn btn-block btn-sm mt-2">Sign Up</button>
-//           </div>
-//         </form>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default SignUp;

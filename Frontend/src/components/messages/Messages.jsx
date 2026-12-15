@@ -1,18 +1,41 @@
+import { useRef } from "react";
 import Message from './Message';
+import MessageSkeleton from "../skeletons/MessageSkeleton";
+import useGetMessages from '../../hooks/useGetMessages';
+import { useEffect } from "react";
+import useListenMessages from '../../hooks/useListenMessages';
 
 const Messages = () => {
+  const { messages, loading } = useGetMessages();
+  useListenMessages(); // Custom hook to listen for new messages in real-time
+  const lastMessageRef = useRef();
+
+  useEffect(() => { 
+    setTimeout(()=>{
+      lastMessageRef?.current?.scrollIntoView({ behavior: 'smooth' });
+    }, 100)
+  }, [messages]);
+
   return (
     <div className='px-4 flex-1 overflow-auto'>
-      <Message fromMe={false} text='Hi! Kaise ho?' />
-      <Message fromMe={true} text='Main theek hoon, tum batao' />
-      <Message fromMe={false} text='Sab badhiya!' />
-      <Message fromMe={false} text='Sab badhiya!' />
-      <Message fromMe={false} text='Sab badhiya!' />
-      <Message fromMe={false} text='Sab badhiya!' />
-      <Message fromMe={false} text='Sab badhiya!' />
-      <Message fromMe={false} text='Sab badhiya!' />
-      <Message fromMe={false} text='Sab badhiya!' />
-      <Message fromMe={false} text='Sab badhiya!' />
+      {!loading &&
+        messages.length > 0 &&
+        messages.map((message) => (
+          <div key={message._id} ref={lastMessageRef}>
+          <Message  message={message} />
+          </div>
+        ))
+      }
+
+      {loading && [...Array(3)].map((_, idx) => (
+        <MessageSkeleton key={idx} />
+      ))}
+
+      {!loading && messages.length === 0 && (
+        <p className='text-center text-gray-400 mt-4'>
+          Send a message to start the conversation
+        </p>
+      )}
     </div>
   );
 };
