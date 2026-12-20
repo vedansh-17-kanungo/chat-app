@@ -1,6 +1,6 @@
 
 import { BiLogOut } from "react-icons/bi";
-import useLogout from "../hooks/userlogout";
+import useLogout from "../hooks/userLogout";
 
 const LogoutButton = () => {
 

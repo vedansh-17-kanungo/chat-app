@@ -1,7 +1,7 @@
 import { Route, Routes, Navigate } from 'react-router-dom';
 import './App.css';
 import Home from './pages/Home/Home';
-import Login from './pages/login/Login';
+import Login from "./pages/Login/Login.jsx";
 import SignUp from './pages/SignUp/SignUp';
 import { Toaster } from 'react-hot-toast';
 import { useAuthContext } from "./context/AuthContext";

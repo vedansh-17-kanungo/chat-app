@@ -76,7 +76,7 @@ import { useEffect } from "react";
 import { TiMessages } from "react-icons/ti";
 import useConversation from "../../zustand/useConversation";
 import { useAuthContext } from "../../context/AuthContext";
-import MessageInput from "./MessageInput";
+import MessageInput from "./Messageinput";
 import Messages from "./Messages";
 
 const NoChatSelected = () => {

@@ -2,7 +2,7 @@
 import { IoSearchSharp } from 'react-icons/io5';
 import { useState } from 'react';
 import useConversation from '../zustand/useConversation';
-import useGetConversations from '../hooks/useGetconversation';
+import useGetConversations from '../../hooks/useGetConversation';
 import toast from 'react-hot-toast';
 
 const Searchinput = () => {
