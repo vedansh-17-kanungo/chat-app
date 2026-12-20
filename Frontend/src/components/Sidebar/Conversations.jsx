@@ -1,6 +1,6 @@
 import React from 'react'
 import Conversation from './Conversation'
-import useGetConversations from '../../hooks/useGetconversation';
+import useGetConversations from "../../hooks/useGetConversation";
 import { getRandomEmoji } from "../../utils/emojis";
 import { useMemo } from "react";
 
