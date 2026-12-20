@@ -22,12 +22,12 @@ app.use(cokkieParser());  /* to parse the incoming request cookies from (req.coo
  app.use("/api/users",userRoutes);
 
 
- app.use(express.static(path.join(__dirname,"/frontend/dist")));  /* to serve the static files from the build folder of the frontend */
+ app.use(express.static(path.join(__dirname,"/Frontend/dist")));  /* to serve the static files from the build folder of the frontend */
 
 
 
 app.get("/{*splat}", (req, res) => {
-    res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
+    res.sendFile(path.join(__dirname, "Frontend", "dist", "index.html"));
 });
 
 
